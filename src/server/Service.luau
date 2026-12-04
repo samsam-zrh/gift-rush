@@ -98,7 +98,10 @@ function Service.Upgrade(p)
  local s=state(p)
  if not s or s.stage~=3 then return false,'Termine ta première vente.' end
  local root=p.Character and p.Character:FindFirstChild('HumanoidRootPart')
- local pos=workspace.areas.area1.shop.ZonePart.Position
+ local shop=workspace.areas.area1.shop
+ local zone=shop:FindFirstChild('Zone') or shop:FindFirstChild('ZonePart')
+ if not zone or not zone:IsA('BasePart') then return false,'Boutique en préparation.' end
+ local pos=zone.Position
  if not root or (root.Position-pos).Magnitude>25 then return false,'Suis la flèche jusqu’à la boutique.' end
  local item
  for _,m in workspace.stores.backpack.models:GetChildren() do

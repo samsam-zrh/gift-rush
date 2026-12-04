@@ -35,7 +35,10 @@ function game:GetService(name)
   RunService={Heartbeat=signal()}})[name]
 end
 local item = {GetAttribute=function(_, key) if key=='ActualObject' then return 'Backpack2' end end}
-local workspace = {areas={area1={shop={ZonePart={Position=Vector3.zero}}}},
+local zone = {Position=Vector3.zero,IsA=function(_, class) return class=='BasePart' end}
+local shop = {Zone=zone}
+function shop:FindFirstChild(name) return self[name] end
+local workspace = {areas={area1={shop=shop}},
  stores={backpack={models={GetChildren=function() return {item} end}}}}
 local Service = luau.load(fs.readFile('src/server/Service.luau'), {
  debugName='GiftRushService',injectGlobals=true,environment={
@@ -73,9 +76,19 @@ network.callbacks.equipBackpack=function(player, object)
 end
 check(Service.Upgrade(p) and bought==1 and worn==1,'Buy and equip through server handlers')
 check(Service.Upgrade(p) and bought==1 and worn==2,'Owned backpack is not bought twice')
+shop.Zone=nil
+check(not Service.Upgrade(p) and worn==2,'Missing zone cannot buy or equip')
+shop.Zone={IsA=function() return false end}
+check(not Service.Upgrade(p) and worn==2,'Invalid zone cannot buy or equip')
+shop.Zone=nil;shop.ZonePart=zone
+check(Service.Upgrade(p) and bought==1 and worn==3,'Legacy ZonePart remains supported')
+shop.ZonePart=nil;shop.Zone=zone
+zone.Position=Vector3.new(100,0,0)
+check(not Service.Upgrade(p) and worn==3,'Remote upgrade still requires proximity')
+zone.Position=Vector3.zero
 profile.owned_backpacks={}
 network.callbacks.buyBackpack=function() return false end
-check(not Service.Upgrade(p) and worn==2,'Rejected purchase does not equip backpack')
+check(not Service.Upgrade(p) and worn==3,'Rejected purchase does not equip backpack')
 network.callbacks=nil
 profile.giftRush.visits=0;profile.giftRush.lastClaimDay=-1
 check(Service.Claim(p) and #profile.player_pets.owned==2,'Pet grant works without optional auto-equip')

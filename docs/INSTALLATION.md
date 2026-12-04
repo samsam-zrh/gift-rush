@@ -22,7 +22,7 @@ Charger `GiftRushService` depuis le serveur, une fois les modules de la base ini
 - Prévoir un premier sac de 50 places et un `Backpack2` à 80 pièces avec 200 places, dans la configuration et les objets de boutique. Le guide utilise ces valeurs.
 - Désactiver l’ancien tutoriel et le calendrier automatique de la base pour éviter deux interfaces. Le guide propose son propre calendrier ; `Daily.server.luau` est uniquement un raccord facultatif aux anciens événements `nextRewards` et `dailyRewardTransmitter`.
 
-Le guide attend l’interface native `PlayerGui.UI`. Le service utilise `ServerStorage.pets`, `workspace.gifts`, les zones de vente et boutique de `workspace.areas.area1`, le spawn et `workspace.stores.backpack.models`. Les positions de la course sont définies dans `Service.luau` : les adapter si la carte change.
+Le guide attend l’interface native `PlayerGui.UI`. Le service utilise `ServerStorage.pets`, `workspace.gifts`, les zones de vente et boutique de `workspace.areas.area1`, le spawn et `workspace.stores.backpack.models`. La boutique utilise `shop.Zone` ; les anciennes copies avec `shop.ZonePart` restent acceptées. Sans zone valide, l’achat guidé reste indisponible. Les positions de la course sont définies dans `Service.luau` : les adapter si la carte change.
 
 ## Appels serveur de la boutique et des compagnons
 

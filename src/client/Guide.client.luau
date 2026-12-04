@@ -180,8 +180,9 @@ Run.Heartbeat:Connect(function(dt)
   if model then setTarget(model,model.PrimaryPart,'RÉCUPÈRE CETTE BOÎTE') end
  elseif stage==3 then
   title.Text='3 / 3 • Achète un sac plus grand'
-  local pos=workspace.areas.area1.shop.ZonePart
-  if root and (root.Position-pos.Position).Magnitude<25 then buy.Visible=true;subtitle.Visible=false
+  local shop=workspace.areas.area1.shop
+  local pos=shop:FindFirstChild('Zone') or shop:FindFirstChild('ZonePart')
+  if root and pos and pos:IsA('BasePart') and (root.Position-pos.Position).Magnitude<25 then buy.Visible=true;subtitle.Visible=false
   else subtitle.Text='Suis le trait doré jusqu’à la boutique.' end
   setTarget(workspace.areas.area1.shop.Shop,workspace.areas.area1.shop.ShopPart,'BOUTIQUE • SAC À 80 PIÈCES')
  elseif stage==2 and amount>0 or stage>=4 and amount>=limit then
