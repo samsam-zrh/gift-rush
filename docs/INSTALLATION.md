@@ -11,6 +11,9 @@ Travailler sur une copie locale dans Studio, sans utiliser les sauvegardes d’u
 | `src/shared/Rewards.luau` | ModuleScript `ReplicatedStorage.GiftRush.Rewards` (créer le dossier `GiftRush`) |
 | `src/server/Service.luau` | ModuleScript `ServerScriptService.GiftRushService` |
 | `src/client/Guide.client.luau` | LocalScript `StarterPlayer.StarterPlayerScripts.MysteryGuide` |
+| `src/client/Loading.client.luau` | LocalScript `ReplicatedFirst.LoadingScreen` (remplacer le chargeur existant) |
+
+L’écran se ferme quand le joueur a l’attribut `loaded` actif et que le service a créé `GiftRush.Request`. Dans la base, l’ancienne interface porte le nom `PlayerGui.Loading`.
 
 Charger `GiftRushService` depuis le serveur, une fois les modules de la base initialisés. Le service crée les remotes `Request` et `Changed` dans `ReplicatedStorage.GiftRush`.
 
